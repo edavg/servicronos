@@ -3,7 +3,6 @@ import { Check, HelpCircle } from "lucide-vue-next";
 import { Button } from "@/components/ui/button";
 import { RouterLink } from "vue-router";
 import { ArrowLeft } from "lucide-vue-next";
-import type { Event } from "@/types/extract";
 import {
   Stepper,
   StepperIndicator,
@@ -13,7 +12,14 @@ import {
   StepperTrigger,
 } from "@/components/ui/stepper";
 
-defineProps<Pick<Event, "slug">>();
+const props = defineProps<{
+  slug?: string;
+  modelValue: number;
+}>();
+
+const emit = defineEmits<{
+  (e: "update:modelValue", value: number): void;
+}>();
 
 const steps = [
   {
@@ -40,7 +46,7 @@ const steps = [
 </script>
 
 <template>
-  <header>
+  <header class="sticky top-0 z-50">
     <div class="bg-white text-sm md:text-base shadow">
       <div
         class="flex max-md:flex-wrap gap-6 items-center justify-between container py-4"
@@ -55,6 +61,8 @@ const steps = [
           </Button>
         </RouterLink>
         <Stepper
+          :model-value="modelValue"
+          @update:model-value="(v) => emit('update:modelValue', v as number)"
           class="max-md:shrink-0 max-md:order-last flex w-full items-start gap-2"
         >
           <StepperItem
@@ -62,23 +70,28 @@ const steps = [
             :key="item.step"
             :step="item.step"
             v-slot="{ state }"
-            class="relative flex w-full flex-col items-center justify-center"
+            class="relative flex w-full flex-col items-center justify-center group"
           >
-            <StepperTrigger>
-              <StepperIndicator class="bg-muted">
+            <StepperTrigger
+              class="relative flex flex-col items-center justify-center gap-2"
+              @click="emit('update:modelValue', item.step)"
+            >
+              <StepperIndicator
+                class="bg-muted group-data-[state=active]:bg-primary group-data-[state=active]:text-white group-data-[state=completed]:bg-primary group-data-[state=completed]:text-white"
+              >
                 <Check v-if="state === 'completed'" class="w-4 h-4" />
                 <span v-else>{{ item.step }}</span>
               </StepperIndicator>
+              <StepperTitle
+                class="text-[10px] font-bold uppercase tracking-widest hidden sm:block"
+              >
+                {{ item.title }}
+              </StepperTitle>
             </StepperTrigger>
             <StepperSeparator
               v-if="item.step !== steps[steps.length - 1]?.step"
-              class="absolute left-[calc(50%+20px)] right-[calc(-50%+10px)] top-5 block h-0.5 shrink-0 rounded-full bg-muted group-data-[state=completed]:bg-muted"
+              class="absolute left-[calc(50%+20px)] right-[calc(-50%+10px)] top-5 block h-0.5 shrink-0 rounded-full bg-muted group-data-[state=completed]:bg-primary"
             />
-            <div class="flex flex-col items-center">
-              <StepperTitle>
-                {{ item.title }}
-              </StepperTitle>
-            </div>
           </StepperItem>
         </Stepper>
         <div class="flex items-center gap-2">

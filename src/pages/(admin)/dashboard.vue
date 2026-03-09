@@ -30,12 +30,15 @@ import {
 import EventsManager from "@/components/partials/admin/EventsManager.vue";
 import BannersManager from "@/components/partials/admin/BannersManager.vue";
 import UsersManager from "@/components/partials/admin/UsersManager.vue";
+import TeamsManager from "@/components/partials/admin/TeamsManager.vue";
 import Logo from "@/components/logo.vue";
 import { RouterLink } from "vue-router";
 import { USER_ROLES } from "@/constants/roles";
 import { useAuthStore } from "@/stores/auth";
 
-const activeTab = ref<"overview" | "events" | "banners" | "users">("overview");
+const activeTab = ref<"overview" | "events" | "banners" | "users" | "teams">(
+  "overview",
+);
 const { userRole } = useAuthStore();
 </script>
 
@@ -90,6 +93,15 @@ const { userRole } = useAuthStore();
               </SidebarMenuItem>
               <SidebarMenuItem>
                 <SidebarMenuButton
+                  :is-active="activeTab === 'teams'"
+                  @click="activeTab = 'teams'"
+                >
+                  <Users class="size-4" />
+                  <span>Equipos (Teams)</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton
                   :is-active="activeTab === 'banners'"
                   @click="activeTab = 'banners'"
                 >
@@ -118,9 +130,11 @@ const { userRole } = useAuthStore();
         <h1 class="font-semibold" v-else-if="activeTab === 'banners'">
           Gestión de Banners
         </h1>
+        <h1 class="font-semibold" v-else-if="activeTab === 'teams'">
+          Gestión de Equipos (Teams)
+        </h1>
       </header>
       <main class="flex-1 overflow-auto p-6 md:p-8 bg-muted/20">
-        <!-- Contenido principal -->
         <div v-if="activeTab === 'overview'" class="space-y-4">
           <p class="text-muted-foreground">
             Bienvenido al panel. Selecciona una opción en el menú lateral para
@@ -131,6 +145,7 @@ const { userRole } = useAuthStore();
         <EventsManager v-if="activeTab === 'events'" />
         <BannersManager v-if="activeTab === 'banners'" />
         <UsersManager v-if="activeTab === 'users'" />
+        <TeamsManager v-if="activeTab === 'teams'" />
       </main>
     </SidebarInset>
   </SidebarProvider>

@@ -192,9 +192,9 @@ async function saveUser() {
         @click="saveUser"
         :disabled="isSaving"
       >
-        <Save v-if="!isSaving" class="size-4" />
+        <Save class="size-4" />
 
-        {{ isSaving ? "" : "Guardar" }}
+        Guardar
       </Button>
     </div>
 

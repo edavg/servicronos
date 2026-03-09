@@ -21,7 +21,7 @@ const {
     if (error) throw new Error(error.message);
     return data;
   },
-  key: ["dashboard", "event"],
+  key: ["dashboard", "events"],
 });
 
 const editingEventId = ref<string | null>(null);

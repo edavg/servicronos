@@ -39,7 +39,6 @@ const df = new DateFormatter("es-ES", {
   dateStyle: "medium",
 });
 
-// State for filters
 const searchQuery = ref("");
 const selectedCity = ref("all");
 const selectedDate = ref<DateValue>();
@@ -55,31 +54,26 @@ const { data: events, isPending } = useQuery({
     if (error) throw error;
     return data;
   },
-  key: () => ["events", sortOrder.value], // Re-fetch on sort change or handle in computed
+  key: () => ["events", sortOrder.value],
 });
 
-// Computed for filtered events
 const filteredEvents = computed(() => {
   if (!events.value) return [];
 
   return events.value.filter((event) => {
-    // Search filter
     const matchesSearch =
       event.name.toLowerCase().includes(searchQuery.value.toLowerCase()) ||
       (event.description || "")
         .toLowerCase()
         .includes(searchQuery.value.toLowerCase());
 
-    // City filter
     const matchesCity =
       selectedCity.value === "all" || event.city === selectedCity.value;
 
-    // Date filter (after selected date)
     let matchesDate = true;
     if (selectedDate.value) {
       const eventDate = new Date(event.event_date);
       const filterDate = selectedDate.value.toDate(getLocalTimeZone());
-      // Just check if it's the same day or later
       matchesDate = eventDate >= filterDate;
     }
 
@@ -107,7 +101,6 @@ const activeFiltersCount = computed(() => {
   <div class="min-h-screen flex flex-col bg-slate-50">
     <Header />
 
-    <!-- Hero / Header Section -->
     <section class="bg-white border-b relative overflow-hidden pt-12 pb-12">
       <div class="container relative z-10">
         <div class="space-y-4">
@@ -120,13 +113,11 @@ const activeFiltersCount = computed(() => {
       </div>
     </section>
 
-    <!-- Filters Section -->
     <section
       class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b shadow-sm py-4"
     >
       <div class="container">
         <div class="flex flex-col lg:flex-row items-center gap-4">
-          <!-- Search -->
           <div class="relative w-full lg:max-w-xs">
             <Search
               class="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400"
@@ -138,7 +129,6 @@ const activeFiltersCount = computed(() => {
             />
           </div>
 
-          <!-- City -->
           <div class="w-full lg:max-w-[200px]">
             <Select v-model="selectedCity">
               <SelectTrigger class="h-11 bg-white border-slate-200">
@@ -160,7 +150,6 @@ const activeFiltersCount = computed(() => {
             </Select>
           </div>
 
-          <!-- Date Picker -->
           <div class="w-full lg:max-w-[240px]">
             <Popover>
               <PopoverTrigger as-child>
@@ -188,7 +177,6 @@ const activeFiltersCount = computed(() => {
             </Popover>
           </div>
 
-          <!-- Sort Order -->
           <div class="w-full lg:max-w-[180px]">
             <Select v-model="sortOrder">
               <SelectTrigger class="h-11 bg-white border-slate-200">
@@ -204,7 +192,6 @@ const activeFiltersCount = computed(() => {
             </Select>
           </div>
 
-          <!-- Clear Filters -->
           <Button
             v-if="activeFiltersCount > 0"
             variant="ghost"
@@ -219,10 +206,8 @@ const activeFiltersCount = computed(() => {
       </div>
     </section>
 
-    <!-- Content Section -->
     <main class="flex-1 py-12">
       <div class="container">
-        <!-- Results Info -->
         <div class="flex items-center justify-between mb-8">
           <p class="text-slate-600 font-medium">
             Mostrando
@@ -246,7 +231,6 @@ const activeFiltersCount = computed(() => {
           </div>
         </div>
 
-        <!-- Events Grid -->
         <div
           v-if="isPending"
           class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"

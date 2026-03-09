@@ -68,15 +68,14 @@ const { data, isPending } = useBannerData();
                 {{ banner.subtitle }}
               </p>
               <div>
-                <Button
-                  variant="action"
-                  size="lg"
-                  v-if="banner.cta_text"
-                  :href="banner.cta_url"
-                  class="max-sm:w-full"
+                <RouterLink
+                  v-if="banner.cta_text && banner.event?.slug"
+                  :to="`/registration/${banner.event.slug}`"
                 >
-                  {{ banner.cta_text }}
-                </Button>
+                  <Button variant="action" size="lg" class="max-sm:w-full">
+                    {{ banner.cta_text }}
+                  </Button>
+                </RouterLink>
               </div>
             </div>
           </div>

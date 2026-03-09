@@ -27,12 +27,14 @@ const { data, isPending } = useNextEventsData();
           :key="event.id"
           :event="event"
         />
-        <Skeleton
-          v-if="isPending"
-          v-for="item in 3"
-          :key="item"
-          class="aspect-video h-full rounded-lg"
-        />
+        <div v-if="isPending" v-for="i in 3" :key="i" class="space-y-4">
+          <Skeleton class="aspect-video w-full rounded-xl" />
+          <div class="space-y-2">
+            <Skeleton class="h-6 w-3/4" />
+            <Skeleton class="h-4 w-1/2" />
+          </div>
+          <Skeleton class="h-10 w-full rounded-lg" />
+        </div>
       </div>
     </div>
   </section>

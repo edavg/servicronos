@@ -36,7 +36,7 @@ import { AtSign, Medal } from "lucide-vue-next";
         <p class="font-bold text-base text-black">Atletas</p>
         <ul class="space-y-2">
           <li>
-            <a href="#">Mi Perfil</a>
+            <RouterLink to="/profile">Mi Perfil</RouterLink>
           </li>
           <li>
             <a href="#">Mis resultados</a>
