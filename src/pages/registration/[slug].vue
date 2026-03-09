@@ -1,3 +1,8 @@
+<route lang="yaml">
+meta:
+  requiresAuth: true
+</route>
+
 <script setup lang="ts">
 import RegistrationHeader from "@/components/partials/registration/registrationHeader.vue";
 import RegistrationFooter from "@/components/partials/registration/registrationFooter.vue";

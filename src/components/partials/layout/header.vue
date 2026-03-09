@@ -5,15 +5,10 @@ import { useAuthStore } from "@/stores/auth";
 import { supabase } from "@/lib/supabase";
 import Cronos from "@/assets/cronos.svg";
 import LoginPlaceHolder from "@/assets/login-placeholder.png";
+import Search from "@/components/partials/Search.vue";
 import { Button } from "@/components/ui/button";
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
-import {
   Menu,
-  Search,
   Calendar,
   Trophy,
   Users,
@@ -76,16 +71,8 @@ async function handleLogout() {
         >
       </div>
 
-      <div class="hidden md:flex items-center gap-4">
-        <InputGroup class="border-0 bg-muted/50 rounded-full px-2">
-          <InputGroupInput
-            class="bg-transparent"
-            placeholder="Buscar carrera..."
-          />
-          <InputGroupAddon>
-            <Search class="text-card-foreground size-4" />
-          </InputGroupAddon>
-        </InputGroup>
+      <div class="hidden md:flex items-center gap-4 flex-1 justify-end">
+        <Search />
 
         <template v-if="authStore.profile?.role === 'admin'">
           <RouterLink to="/dashboard">
@@ -155,6 +142,11 @@ async function handleLogout() {
                 </SheetTitle>
               </div>
             </SheetHeader>
+
+            <!-- Search in Mobile -->
+            <div class="p-4 border-b">
+              <Search />
+            </div>
 
             <!-- Mobile Navigation Links -->
             <div class="flex-1 overflow-y-auto py-4">

@@ -4,8 +4,6 @@ import { handleHotUpdate, routes } from "vue-router/auto-routes";
 import { useAuthStore } from "./stores/auth";
 import { USER_ROLES } from "./constants/roles";
 
-const avoidedRoutes = ["/registration/", "/registration"];
-
 export const router = createRouter({
   history: createWebHistory(),
   routes,
@@ -16,10 +14,6 @@ export const router = createRouter({
 
 router.beforeEach(async (to) => {
   const authStore = useAuthStore();
-
-  if (avoidedRoutes.includes(to.fullPath)) {
-    return "/";
-  }
 
   if (!authStore.isInitialized) {
     await new Promise<void>((resolve) => {
@@ -37,6 +31,7 @@ router.beforeEach(async (to) => {
 
   const requiresAuth = to.meta.requiresAuth;
   const requiresAdmin = to.meta.requiresAdmin;
+  const redirectToHome = to.meta.redirectHome;
 
   if (requiresAuth && !authStore.session) {
     return { path: "/login", query: { redirect: to.fullPath } };
@@ -46,6 +41,8 @@ router.beforeEach(async (to) => {
     } else {
       return "/";
     }
+  } else if (redirectToHome) {
+    return "/";
   } else {
     return;
   }
